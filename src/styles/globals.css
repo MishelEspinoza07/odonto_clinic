@@ -1,0 +1,18 @@
+:root {
+  --primary: #6B4F3B;
+  --secondary: #D9C2A3;
+  --background: #F8F5F2;
+  --text: #2E2E2E;
+  --white: #FFFFFF;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+}
