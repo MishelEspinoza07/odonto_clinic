@@ -16,45 +16,42 @@ const RegisterDentistPage = () => {
     name: "",
     email: "",
     password: "",
+    licenseNumber: "",
     experience: "",
     location: "",
     description: "",
-    specialties: [] as string[],
+    specialty: "",
   });
 
   const navigate = useNavigate();
 
-  const toggleSpecialty = (specialty: string) => {
-    setForm((prev) => {
-      const exists = prev.specialties.includes(specialty);
-
-      return {
-        ...prev,
-        specialties: exists
-          ? prev.specialties.filter((s) => s !== specialty)
-          : [...prev.specialties, specialty],
-      };
-    });
-  };
-
   const handleRegister = async () => {
-    if (!form.name || !form.email || !form.password) {
-      alert("Completa los campos obligatorios");
+    if (
+      !form.name ||
+      !form.email ||
+      !form.password ||
+      !form.licenseNumber ||
+      !form.specialty
+    ) {
+      alert(
+        "Completa los campos obligatorios (incluida especialidad y número de licencia)"
+      );
       return;
     }
 
     try {
-      await registerDentist(
-        form.name,
-        form.email,
-        form.password
-      );
+      await registerDentist(form.name, form.email, form.password);
 
-      alert("Odontólogo registrado correctamente");
+      alert(
+        "Odontólogo registrado correctamente. Tu cuenta quedará pendiente de aprobación por el administrador."
+      );
 
       navigate("/login");
     } catch (error: any) {
-      alert(error);
+      alert(
+        error?.response?.data?.message ||
+          "No se pudo completar el registro"
+      );
     }
   };
 
@@ -87,6 +84,8 @@ const RegisterDentistPage = () => {
             }
           />
 
+          
+
           <input
             style={styles.input}
             type="password"
@@ -94,6 +93,18 @@ const RegisterDentistPage = () => {
             value={form.password}
             onChange={(e) =>
               setForm({ ...form, password: e.target.value })
+            }
+          />
+
+          <input
+            style={styles.input}
+            placeholder="Número de licencia profesional"
+            value={form.licenseNumber}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                licenseNumber: e.target.value,
+              })
             }
           />
 
@@ -144,13 +155,13 @@ const RegisterDentistPage = () => {
                 <button
                   key={sp}
                   type="button"
-                  onClick={() => toggleSpecialty(sp)}
+                  onClick={() => setForm({ ...form, specialty: sp })}
                   style={{
                     ...styles.specialtyBtn,
-                    background: form.specialties.includes(sp)
+                    background: form.specialty === sp
                       ? "#7B1E3A"
                       : "#FFFFFF",
-                    color: form.specialties.includes(sp)
+                    color: form.specialty === sp
                       ? "#FFFFFF"
                       : "#7B1E3A",
                   }}

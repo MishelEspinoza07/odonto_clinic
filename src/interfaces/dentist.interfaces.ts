@@ -1,19 +1,17 @@
 export interface Dentist {
   id: number;
-
   specialty?: string;
-
   licenseNumber?: string;
-
-  yearsExperience?: number;
-
+  yearOfExperience?: number;
   description?: string;
-
+  phone?: string;
+  location?: string;
   approvalStatus?: "PENDING" | "APPROVED" | "REJECTED";
 
   user: {
     id: number;
     name: string;
     email: string;
+    isActive: boolean;
   };
 }

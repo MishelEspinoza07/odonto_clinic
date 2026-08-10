@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { processPayment } from "../../services/payment.service";
@@ -35,18 +36,19 @@ const PaymentPage = () => {
 
     try {
       await processPayment({
-        patientId: Number(id),
-        patientName: name || "Paciente",
-        amount,
-        method,
         appointmentId: Number(id),
+        amount,
+        paymentMethod: method,
       });
 
       alert("Pago realizado correctamente.");
 
       navigate("/patient/payment-success");
-    } catch {
-      alert("No se pudo procesar el pago.");
+    } catch (err: any) {
+      alert(
+        err?.response?.data?.message ||
+          "No se pudo procesar el pago."
+      );
     } finally {
       setLoading(false);
     }
@@ -54,23 +56,19 @@ const PaymentPage = () => {
 
   return (
     <div style={styles.container}>
-
       <div style={styles.card}>
-
         <div style={styles.header}>
-
           <h1 style={styles.title}>
             Pago de cita
           </h1>
 
           <p style={styles.subtitle}>
-            Complete la información para realizar el pago.
+            Complete la información para realizar el
+            pago.
           </p>
-
         </div>
 
         <div style={styles.amountBox}>
-
           <span style={styles.amountLabel}>
             Total a pagar
           </span>
@@ -78,13 +76,9 @@ const PaymentPage = () => {
           <span style={styles.amount}>
             ${amount}
           </span>
-
         </div>
 
-        {/* SELECTOR */}
-
         <div style={styles.switch}>
-
           <button
             type="button"
             onClick={() => setMethod("card")}
@@ -110,20 +104,14 @@ const PaymentPage = () => {
           >
             Código QR
           </button>
-
         </div>
 
-        {/* TARJETA */}
-
         {method === "card" && (
-
           <form
             onSubmit={handlePayment}
             style={styles.form}
           >
-
             <div style={styles.cardPreview}>
-
               <span style={styles.cardChip} />
 
               <div style={styles.cardNumber}>
@@ -132,9 +120,7 @@ const PaymentPage = () => {
               </div>
 
               <div style={styles.cardFooter}>
-
                 <div>
-
                   <small style={styles.cardLabel}>
                     TITULAR
                   </small>
@@ -142,11 +128,9 @@ const PaymentPage = () => {
                   <div>
                     {name || "NOMBRE COMPLETO"}
                   </div>
-
                 </div>
 
                 <div>
-
                   <small style={styles.cardLabel}>
                     VENCE
                   </small>
@@ -154,11 +138,8 @@ const PaymentPage = () => {
                   <div>
                     {expiry || "MM/AA"}
                   </div>
-
                 </div>
-
               </div>
-
             </div>
 
             <input
@@ -180,7 +161,6 @@ const PaymentPage = () => {
             />
 
             <div style={styles.row}>
-
               <input
                 placeholder="MM/AA"
                 value={expiry}
@@ -198,7 +178,6 @@ const PaymentPage = () => {
                 }
                 style={styles.input}
               />
-
             </div>
 
             <button
@@ -210,29 +189,21 @@ const PaymentPage = () => {
                 ? "Procesando..."
                 : "Confirmar pago"}
             </button>
-
           </form>
-
         )}
 
-        {/* QR */}
-
         {method === "qr" && (
-
           <div style={styles.qrContainer}>
-
             <div style={styles.qrBox}>
-
               <div style={styles.qrFake}>
                 QR
               </div>
-
             </div>
 
             <p style={styles.qrText}>
               Escanee este código utilizando la
-              aplicación de su banco y luego confirme
-              el pago.
+              aplicación de su banco y luego
+              confirme el pago.
             </p>
 
             <button
@@ -244,9 +215,7 @@ const PaymentPage = () => {
                 ? "Procesando..."
                 : "Confirmar pago"}
             </button>
-
           </div>
-
         )}
 
         <button
@@ -255,16 +224,17 @@ const PaymentPage = () => {
         >
           Volver
         </button>
-
       </div>
-
     </div>
   );
 };
 
 export default PaymentPage;
 
-const styles: Record<string, React.CSSProperties> = {
+const styles: Record<
+  string,
+  React.CSSProperties
+> = {
   container: {
     minHeight: "100vh",
     background: "#FFF7FA",
@@ -281,7 +251,8 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: "22px",
     padding: "32px",
     border: "1px solid #E7D6DD",
-    boxShadow: "0 15px 35px rgba(123,30,58,0.12)",
+    boxShadow:
+      "0 15px 35px rgba(123,30,58,0.12)",
     display: "flex",
     flexDirection: "column",
     gap: "24px",
@@ -369,7 +340,8 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
-    boxShadow: "0 15px 35px rgba(123,30,58,.30)",
+    boxShadow:
+      "0 15px 35px rgba(123,30,58,.30)",
   },
 
   cardChip: {
@@ -394,7 +366,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
 
   cardLabel: {
-    opacity: .7,
+    opacity: 0.7,
     fontSize: "11px",
     letterSpacing: "1px",
   },

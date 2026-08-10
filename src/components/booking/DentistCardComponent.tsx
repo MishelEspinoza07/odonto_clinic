@@ -6,6 +6,13 @@ interface Props {
 }
 
 const DentistCardComponent = ({ dentist, onClick }: Props) => {
+  const initials = (dentist.user?.name || "")
+    .split(" ")
+    .filter(Boolean)
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase();
+
   return (
     <div 
       onClick={onClick}
@@ -13,21 +20,20 @@ const DentistCardComponent = ({ dentist, onClick }: Props) => {
     >
       <div style={styles.header}>
         <div style={styles.avatar}>
-          {dentist.name.split(" ").map(n => n[0]).join("").toUpperCase()}
+          {initials || "?"}
         </div>
         <div>
           <h3 style={styles.name}>{dentist.name}</h3>
-          <p style={styles.specialty}>{dentist.specialty}</p>
+          <p style={styles.specialty}>{dentist.specialty || "Sin especialidad"}</p>
         </div>
       </div>
 
       <div style={styles.info}>
         <p style={styles.location}>
-          📍 {dentist.location}
+          📍 {dentist.location || "Ubicación no registrada"}
         </p>
         <div style={styles.rating}>
-          ⭐ {dentist.rating} 
-          <span style={styles.ratingText}> • Excelente</span>
+          🎓 {dentist.yearsExperience ?? 0} años de experiencia
         </div>
       </div>
 

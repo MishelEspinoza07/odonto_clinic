@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+
 import type { Dentist } from "../../interfaces/dentist.interfaces";
 import { getDentistById } from "../../services/dentist.service";
 
@@ -33,7 +35,12 @@ const DentistDetailsPage = () => {
 
   if (loading) {
     return (
-      <p style={{ color: "var(--primary)", padding: "20px" }}>
+      <p
+        style={{
+          color: "var(--primary)",
+          padding: "20px",
+        }}
+      >
         Cargando información...
       </p>
     );
@@ -41,7 +48,12 @@ const DentistDetailsPage = () => {
 
   if (!dentist) {
     return (
-      <p style={{ color: "var(--primary)", padding: "20px" }}>
+      <p
+        style={{
+          color: "var(--primary)",
+          padding: "20px",
+        }}
+      >
         Odontólogo no encontrado
       </p>
     );
@@ -50,30 +62,56 @@ const DentistDetailsPage = () => {
   return (
     <div style={styles.container}>
       <div style={styles.card}>
-
         <div style={styles.header}>
           <div style={styles.avatar} />
+
           <div>
-            <h2 style={styles.name}>{dentist.name}</h2>
-            <p style={styles.specialty}>{dentist.specialty}</p>
+            <h2 style={styles.name}>
+              {dentist.user?.name}
+            </h2>
+
+            <p style={styles.specialty}>
+              {dentist.specialty || "Sin especialidad"}
+            </p>
           </div>
         </div>
 
         <div style={styles.badges}>
-          <span style={styles.badge}>{dentist.location}</span>
-          <span style={styles.badge}>Rating: {dentist.rating}</span>
-          <span style={styles.badge}>{dentist.experience} años</span>
+          {dentist.location && (
+            <span style={styles.badge}>
+              📍 {dentist.location}
+            </span>
+          )}
+
+          <span style={styles.badge}>
+            🎓 {dentist.yearOfExperience ?? 0} años de experiencia
+          </span>
+
+          {dentist.licenseNumber && (
+            <span style={styles.badge}>
+              🪪 Licencia: {dentist.licenseNumber}
+            </span>
+          )}
+
+          {dentist.phone && (
+            <span style={styles.badge}>
+              📞 {dentist.phone}
+            </span>
+          )}
         </div>
 
         <p style={styles.description}>
-          {dentist.description}
+          {dentist.description ||
+            "Este odontólogo aún no agregó una descripción."}
         </p>
 
         <div style={styles.actions}>
           <button
             style={styles.primaryBtn}
             onClick={() =>
-              navigate(`/patient/book-appointment/${dentist.id}`)
+              navigate(
+                `/patient/book-appointment/${dentist.id}`
+              )
             }
           >
             Reservar cita
@@ -86,7 +124,6 @@ const DentistDetailsPage = () => {
             Volver
           </button>
         </div>
-
       </div>
     </div>
   );

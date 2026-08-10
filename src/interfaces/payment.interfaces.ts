@@ -1,34 +1,35 @@
 export type PaymentStatus =
   | "PENDING"
   | "PAID"
-  | "FAILED";
+  | "CANCELLED";
 
 export interface Payment {
   id: number;
 
-  patientId: number;
+  patient?: {
+    id: number;
+    user?: {
+      id: number;
+      name: string;
+      email: string;
+    };
+  };
 
-  patientName: string;
+  appointment?: {
+    id: number;
+    date: string;
+    time: string;
+  };
+
 
   amount: number;
-
-  method: string;
-
-  date: string;
-
-  appointmentId?: number;
-
+  paymentMethod: string;
   status: PaymentStatus;
+  createdAt?: string;
 }
 
 export interface CreatePaymentDTO {
-  patientId: number;
-
-  patientName: string;
-
+  appointmentId: number;
   amount: number;
-
-  method: string;
-
-  appointmentId?: number;
+  paymentMethod: string;
 }

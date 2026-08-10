@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -27,7 +28,9 @@ const FindDentistPage = () => {
   const [search, setSearch] = useState("");
   const [specialty, setSpecialty] = useState("");
 
-  const [schedules, setSchedules] = useState<Record<number, any[]>>({});
+  const [schedules, setSchedules] = useState<
+    Record<number, any[]>
+  >({});
 
   useEffect(() => {
     loadDentists();
@@ -68,13 +71,17 @@ const FindDentistPage = () => {
 
     if (search) {
       result = result.filter((d) =>
-        d.user?.name?.toLowerCase().includes(search.toLowerCase())
+        d.user?.name
+          ?.toLowerCase()
+          .includes(search.toLowerCase())
       );
     }
 
     if (specialty) {
       result = result.filter((d) =>
-        d.specialty?.toLowerCase().includes(specialty.toLowerCase())
+        d.specialty
+          ?.toLowerCase()
+          .includes(specialty.toLowerCase())
       );
     }
 
@@ -83,7 +90,12 @@ const FindDentistPage = () => {
 
   if (loading) {
     return (
-      <p style={{ padding: 20, color: COLORS.muted }}>
+      <p
+        style={{
+          padding: 20,
+          color: COLORS.muted,
+        }}
+      >
         Cargando odontólogos...
       </p>
     );
@@ -91,7 +103,9 @@ const FindDentistPage = () => {
 
   return (
     <div style={styles.container}>
-      <h2 style={styles.title}>Buscar odontólogo</h2>
+      <h1 style={styles.title}>
+        Buscar odontólogo
+      </h1>
 
       <p style={styles.subtitle}>
         Encuentra especialistas disponibles en el sistema
@@ -115,8 +129,13 @@ const FindDentistPage = () => {
 
       <div style={styles.grid}>
         {filtered.map((dentist) => (
-          <div key={dentist.id} style={styles.card}>
-            <h3 style={styles.name}>{dentist.user?.name}</h3>
+          <div
+            key={dentist.id}
+            style={styles.card}
+          >
+            <h3 style={styles.name}>
+              {dentist.user?.name}
+            </h3>
 
             <p style={styles.text}>
               <strong>Especialidad:</strong>{" "}
@@ -130,7 +149,17 @@ const FindDentistPage = () => {
 
             <p style={styles.text}>
               <strong>Experiencia:</strong>{" "}
-              {dentist.yearsExperience || 0} años
+              {dentist.yearOfExperience || 0} años
+            </p>
+
+            <p style={styles.text}>
+              <strong>Ubicación:</strong>{" "}
+              {dentist.location || "No registrada"}
+            </p>
+
+            <p style={styles.text}>
+              <strong>Teléfono:</strong>{" "}
+              {dentist.phone || "No registrado"}
             </p>
 
             <p style={styles.text}>
@@ -140,20 +169,34 @@ const FindDentistPage = () => {
 
             <hr style={styles.separator} />
 
-            <h4 style={styles.sectionTitle}>Horarios disponibles</h4>
+            <h4 style={styles.sectionTitle}>
+              Horarios disponibles
+            </h4>
 
             {schedules[dentist.id]?.length === 0 ? (
-              <p style={styles.textMuted}>No tiene horarios registrados</p>
+              <p style={styles.textMuted}>
+                No tiene horarios registrados
+              </p>
             ) : (
               schedules[dentist.id]?.map((schedule) => (
-                <div key={schedule.id} style={styles.scheduleBlock}>
-                  <strong style={styles.day}>{schedule.day}</strong>
+                <div
+                  key={schedule.id}
+                  style={styles.scheduleBlock}
+                >
+                  <strong style={styles.day}>
+                    {schedule.day}
+                  </strong>
 
-                  {schedule.slots.map((slot: any, index: number) => (
-                    <div key={index} style={styles.slot}>
-                      {slot.start} - {slot.end}
-                    </div>
-                  ))}
+                  {schedule.slots.map(
+                    (slot: any, index: number) => (
+                      <div
+                        key={index}
+                        style={styles.slot}
+                      >
+                        {slot.start} - {slot.end}
+                      </div>
+                    )
+                  )}
                 </div>
               ))
             )}
@@ -161,7 +204,9 @@ const FindDentistPage = () => {
             <button
               style={styles.button}
               onClick={() =>
-                navigate(`/patient/book-appointment/${dentist.id}`)
+                navigate(
+                  `/patient/book-appointment/${dentist.id}`
+                )
               }
             >
               Reservar cita
@@ -208,7 +253,8 @@ const styles: Record<string, React.CSSProperties> = {
 
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill,minmax(320px,1fr))",
+    gridTemplateColumns:
+      "repeat(auto-fill,minmax(320px,1fr))",
     gap: "16px",
   },
 

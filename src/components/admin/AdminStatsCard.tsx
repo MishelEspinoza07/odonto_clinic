@@ -1,7 +1,7 @@
 interface Props {
   title: string;
   value: string | number;
-  icon: string;
+  icon: React.ReactNode;
 }
 
 const AdminStatsCard = ({

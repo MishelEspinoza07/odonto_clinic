@@ -111,9 +111,28 @@ export const IconProfile = ({ size = 18, color, style }: IconProps) => (
   </svg>
 );
 
+export const IconPrescription = ({ size = 18, color, style }: IconProps) => (
+  <svg viewBox="0 0 24 24" style={{ ...base(size), color, ...style }}>
+    <path d="M6 2.5h9.5L19 6v15.5H6z" />
+    <path d="M14.5 2.5V7H19" />
+    <path d="M9 12h6M9 15.5h4" />
+    <circle cx="15.5" cy="18.5" r="2.2" fill="currentColor" stroke="none" opacity=".15" />
+    <path d="M14.3 17.3l2.4 2.4M16.7 17.3l-2.4 2.4" />
+  </svg>
+);
+
+export const IconClock = ({ size = 18, color, style }: IconProps) => (
+  <svg viewBox="0 0 24 24" style={{ ...base(size), color, ...style }}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7.5V12l3 2" />
+  </svg>
+);
+
 export const IconHome = ({ size = 18, color, style }: IconProps) => (
   <svg viewBox="0 0 24 24" style={{ ...base(size), color, ...style }}>
     <path d="M4 11.5 12 4l8 7.5" />
     <path d="M6 10v10h12V10" />
   </svg>
+
+
 );

@@ -28,6 +28,7 @@ import AppointmentDetailsPage from "../pages/patient/AppointmentDetailsPage";
 import PaymentPage from "../pages/patient/PaymentPage";
 import PaymentSuccessPage from "../pages/patient/PaymentSuccessPage";
 import MedicalRecordsPage from "../pages/patient/MedicalRecordsPage";
+import PatientPrescriptionsPage from "../pages/patient/PatientPrescriptionsPage";
 import MedicalRecordDetailsPage from "../pages/patient/MedicalRecordDetailsPage";
 
 // 🦷 Dentist pages
@@ -37,6 +38,7 @@ import DentistCalendarPage from "../pages/dentist/DentistCalendarPage";
 import MaterialsManagementPage from "../pages/dentist/MaterialsManagementPage";
 import DentistSchedulePage from "../pages/dentist/DentistSchedulePage";
 import ManageSchedulePage from "../pages/dentist/ManageSchedulePage";
+import DentistPrescriptionsPage from "../pages/dentist/DentistPrescriptionsPage";
 
 // 🛠️ Admin page
 import AdminRoutes from "./AdminRoutes";
@@ -91,9 +93,10 @@ function AppRoutes() {
           <Route path="payment-success" element={<PaymentSuccessPage />} />
           <Route path="medical-records" element={<MedicalRecordsPage />} />
           <Route path="medical-records/:id" element={<MedicalRecordDetailsPage />} />
+          <Route path="prescriptions" element={<PatientPrescriptionsPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="profile/edit" element={<EditProfilePage />} />
-         
+          
 
         </Route>
 
@@ -114,6 +117,7 @@ function AppRoutes() {
           <Route path="materials" element={<MaterialsManagementPage />} />
           <Route path="schedule" element={<ManageSchedulePage />} />
           <Route path="medical-records" element={<MedicalRecordsPage />} />
+          <Route path = "prescriptions" element={<DentistPrescriptionsPage />} />
           
           
           {/* Aquí puedes agregar más rutas del dentista */}

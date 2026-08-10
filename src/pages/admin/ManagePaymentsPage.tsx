@@ -8,8 +8,20 @@ import type {
 import {
   deletePayment,
   getPayments,
-  updatePaymentStatus,
+  confirmPayment,
+  rejectPayment,
 } from "../../services/payment.service";
+
+const getStatusColor = (status: PaymentStatus) => {
+  switch (status) {
+    case "PAID":
+      return "#16A34A";
+    case "CANCELLED":
+      return "#B91C1C";
+    default:
+      return "#D97706";
+  }
+};
 
 const ManagePaymentsPage = () => {
   const [payments, setPayments] =
@@ -37,11 +49,13 @@ const ManagePaymentsPage = () => {
     }
   };
 
-  const handleStatusChange = async (
-    id: number,
-    status: PaymentStatus
-  ) => {
-    await updatePaymentStatus(id, status);
+   const handleConfirm = async (id: number) => {
+    await confirmPayment(id);
+    loadPayments();
+  };
+
+  const handleReject = async (id: number) => {
+    await rejectPayment(id);
     loadPayments();
   };
 
@@ -55,8 +69,8 @@ const ManagePaymentsPage = () => {
 
   const filteredPayments = payments.filter((p) => {
     const text = `
-      ${p.patientName}
-      ${p.method}
+      ${p.patient?.user?.name || ""}
+      ${p.paymentMethod}
       ${p.status}
     `.toLowerCase();
 
@@ -128,13 +142,13 @@ const ManagePaymentsPage = () => {
                     (e.currentTarget.style.background = "#FFFFFF")
                   }
                 >
-                  <td style={styles.td}>{payment.patientName}</td>
+                  <td style={styles.td}>{payment.patient?.user?.name || "Sin nombre "}</td>
 
                   <td style={styles.td}>
                     <strong>${payment.amount}</strong>
                   </td>
 
-                  <td style={styles.td}>{payment.method}</td>
+                  <td style={styles.td}>{payment.paymentMethod}</td>
 
                   <td style={styles.td}>
                     {new Date(payment.date).toLocaleDateString()}
@@ -157,8 +171,9 @@ const ManagePaymentsPage = () => {
                       <button
                         style={styles.approveBtn}
                         onClick={() =>
-                          handleStatusChange(payment.id, "PAID")
+                          handleConfirm(payment.id)
                         }
+                        disabled={payment.status === "PENDING"}
                       >
                         Aprobar
                       </button>
@@ -166,8 +181,9 @@ const ManagePaymentsPage = () => {
                       <button
                         style={styles.rejectBtn}
                         onClick={() =>
-                          handleStatusChange(payment.id, "FAILED")
+                          handleReject(payment.id)
                         }
+                        disabled={payment.status === "PENDING"}
                       >
                         Rechazar
                       </button>

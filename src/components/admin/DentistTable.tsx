@@ -25,34 +25,38 @@ const DentistTable = ({
         </thead>
 
         <tbody>
-          {dentists.map((d) => (
-            <tr key={d.id}>
-              <td>{d.name}</td>
+          {dentists.map((d) => {
+            const available = d.approvalStatus === "APPROVED";
 
-              <td>{d.email}</td>
+            return (
+              <tr key={d.id}>
+                <td>{d.user?.name || "Sin nombre"}</td>
 
-              <td>{d.specialty}</td>
+                <td>{d.user?.email || "Sin correo"}</td>
 
-              <td>{d.phone}</td>
+                <td>{d.specialty || "Sin especialidad"}</td>
 
-              <td>
-                {d.available
-                  ? "🟢 Disponible"
-                  : "🔴 No disponible"}
-              </td>
+                <td>{d.phone || "Sin teléfono"}</td>
 
-              <td>
-                <button
-                  style={styles.deleteBtn}
-                  onClick={() =>
-                    onDelete(d.id)
-                  }
-                >
-                  Eliminar
-                </button>
-              </td>
-            </tr>
-          ))}
+                <td>
+                  {available
+                    ? "🟢 Disponible"
+                    : "🔴 No disponible"}
+                </td>
+
+                <td>
+                  <button
+                    style={styles.deleteBtn}
+                    onClick={() =>
+                      onDelete(d.id)
+                    }
+                  >
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

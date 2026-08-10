@@ -4,10 +4,10 @@ export interface PatientUser {
 }
 
 export interface Patient {
+  birthDate: string | undefined;
   id: number;
   user: PatientUser;
   phone?: string;
-  age?: number;
   gender?: "male" | "female";
   address?: string;
   createdAt?: string;

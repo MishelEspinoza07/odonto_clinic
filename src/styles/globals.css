@@ -1,8 +1,18 @@
 :root {
-  --primary: #6B4F3B;
-  --secondary: #D9C2A3;
-  --background: #F8F5F2;
+  --primary: #7B1E3A;
+  --primary-dark: #5A1028;
+  --primary-light: #F6E9ED;
+  --secondary: #F1E3E7;
+  --background: #FDF7F9;
+  --background-gradient: linear-gradient(
+    135deg,
+    #fdf7f9 0%,
+    #f8eef2 50%,
+    #f3e4ea 100%
+  );
+  --border: #E6D6DA;
   --text: #2E2E2E;
+  --text-muted: #6B5B60;
   --white: #FFFFFF;
 }
 

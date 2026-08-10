@@ -8,24 +8,44 @@ interface Props {
   onDelete: () => void;
 }
 
+const calculateAge = (birthDate?: string) => {
+  if (!birthDate) return null;
+
+  const birth = new Date(birthDate);
+  if (Number.isNaN(birth.getTime())) return null;
+
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+  const monthDiff = today.getMonth() - birth.getMonth();
+
+  if (
+    monthDiff < 0 ||
+    (monthDiff === 0 && today.getDate() < birth.getDate())
+  ) {
+    age--;
+  }
+
+  return age;
+};
 const PatientCard = ({
   patient,
   onEdit,
   onDelete,
 }: Props) => {
+  const age = calculateAge(patient.birthDate);
   return (
     <div style={styles.card}>
       <h3 style={styles.name}>
-        👤 {patient.name}
+        👤 {patient.user?.name || "Sin nombre"}
       </h3>
 
-      <p>📧 {patient.email}</p>
+      <p>📧 {patient.user?.email || "Sin correo"}</p>
 
-      <p>📞 {patient.phone}</p>
+      <p>📞 {patient.phone || "Sin teléfono"}</p>
 
-      <p>🎂 {patient.age} años</p>
+      <p>🎂 {age!== null ? `${age} años` : "Sin fecha de nacimiento"} años</p>
 
-      <p>📍 {patient.address}</p>
+      <p>📍 {patient.address || "Sin dirección registrada"}</p>
 
       <div style={styles.actions}>
         <button

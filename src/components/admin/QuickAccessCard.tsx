@@ -1,6 +1,6 @@
 interface Props {
   title: string;
-  icon: string;
+  icon: React.ReactNode
   onClick: () => void;
 }
 

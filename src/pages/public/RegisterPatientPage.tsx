@@ -7,7 +7,7 @@ const RegisterPatientPage = () => {
     name: "",
     email: "",
     phone: "",
-    age: "",
+    birthDate: "",
     password: "",
   });
 
@@ -18,16 +18,24 @@ const RegisterPatientPage = () => {
       alert("Completa los campos obligatorios");
       return;
     }
-
+    try {
     await authService.registerPatient?.(
       form.name,
       form.email,
-      form.password
+      form.password, 
+      form.phone || undefined,
+      form.birthDate || undefined
     );
 
     alert("Paciente registrado correctamente");
 
     navigate("/login");
+    } catch (error: any) {
+      alert(
+        error?.response?.data?.message ||
+          "No se pudo completar el registro"
+      );
+    }
   };
 
   return (
@@ -70,11 +78,11 @@ const RegisterPatientPage = () => {
 
           <input
             style={styles.input}
-            type="number"
-            placeholder="Edad"
-            value={form.age}
+            type="date"
+            placeholder="Fecha de nacimiento"
+            value={form.birthDate}
             onChange={(e) =>
-              setForm({ ...form, age: e.target.value })
+              setForm({ ...form, birthDate: e.target.value })
             }
           />
 

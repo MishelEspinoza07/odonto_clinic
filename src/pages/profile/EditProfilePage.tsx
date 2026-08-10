@@ -10,12 +10,17 @@ type UserProfile = {
   email: string;
   patient?: {
     phone?: string;
-    age?: number;
-    dateOfBirth?: string;
+    birthDate?: string;
+    gender?: string;
+    address?: string;
   };
   dentist?: {
     specialty?: string;
     yearsExperience?: number;
+    description?: string;
+    licenseNumber?: string;
+    phone?: string;
+    location?: string;
   };
 };
 
@@ -101,14 +106,19 @@ const EditProfilePage = () => {
         patient: user.patient
           ? {
               phone: user.patient.phone,
-              age: user.patient.age,
-              dateOfBirth: user.patient.dateOfBirth,
+              birthDate: user.patient.birthDate,
+              gender: user.patient.gender,
+              address: user.patient.address,
             }
           : undefined,
         dentist: user.dentist
           ? {
               specialty: user.dentist.specialty,
               yearsExperience: user.dentist.yearsExperience,
+              description: user.dentist.description,
+              licenseNumber: user.dentist.licenseNumber,
+              phone: user.dentist.phone,
+              location: user.dentist.location,
             }
           : undefined,
       };
@@ -217,28 +227,50 @@ const EditProfilePage = () => {
             </div>
 
             <div style={styles.field}>
-              <label style={styles.label}>Edad</label>
+              <label style={styles.label}>
+                Fecha deNacimiento
+              </label>
               <input
-                name="age"
-                type="number"
-                value={user.patient?.age || ""}
+                type="date"
+                name="birthDate"
+                value={user.patient?.birthDate || ""}
                 onChange={handlePatientChange}
                 style={styles.input}
               />
             </div>
 
             <div style={styles.field}>
-              <label style={styles.label}>
-                Nacimiento
-              </label>
+              <label style={styles.label}>Género</label>
+              <select
+                name="gender"
+                value={user.patient?.gender || ""}
+                onChange={(e) =>
+                  setUser({
+                    ...user,
+                    patient: {
+                      ...user.patient,
+                      gender: e.target.value,
+                    },
+                  })
+                }
+                style={styles.input}
+              >
+                <option value="">Seleccionar</option>
+                <option value="male">Masculino</option>
+                <option value="female">Femenino</option>
+              </select>
+            </div>
+
+            <div style={styles.field}>
+              <label style={styles.label}>Dirección</label>
               <input
-                type="date"
-                name="dateOfBirth"
-                value={user.patient?.dateOfBirth || ""}
+                name="address"
+                value={user.patient?.address || ""}
                 onChange={handlePatientChange}
                 style={styles.input}
               />
             </div>
+
           </div>
         </div>
       )}
@@ -275,6 +307,49 @@ const EditProfilePage = () => {
                 style={styles.input}
               />
             </div>
+
+            <div style={styles.field}>
+              <label style={styles.label}>
+                Número de licencia
+              </label>
+              <input
+                name="licenseNumber"
+                value={user.dentist?.licenseNumber || ""}
+                onChange={handleDentistChange}
+                style={styles.input}
+              />
+            </div>
+
+            <div style={styles.field}>
+              <label style={styles.label}>Teléfono</label>
+              <input
+                name="phone"
+                value={user.dentist?.phone || ""}
+                onChange={handleDentistChange}
+                style={styles.input}
+              />
+            </div>
+
+            <div style={styles.field}>
+              <label style={styles.label}>Ubicación</label>
+              <input
+                name="location"
+                value={user.dentist?.location || ""}
+                onChange={handleDentistChange}
+                style={styles.input}
+              />
+            </div>
+
+            <div style={styles.field}>
+              <label style={styles.label}>Descripción</label>
+              <input
+                name="description"
+                value={user.dentist?.description || ""}
+                onChange={handleDentistChange}
+                style={styles.input}
+              />
+            </div>
+
           </div>
         </div>
       )}
