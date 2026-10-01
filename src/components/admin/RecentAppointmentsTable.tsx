@@ -1,6 +1,7 @@
 import type {
   RecentAppointment,
 } from "../../interfaces/dashboard.interfaces";
+import { IconCalendar } from "../icons/Icons";
 
 interface Props {
   appointments: RecentAppointment[];
@@ -12,7 +13,8 @@ const RecentAppointmentsTable = ({
   return (
     <div style={styles.card}>
       <h3 style={styles.title}>
-        📅 Últimas citas
+         <IconCalendar size={22} color="#7B1E3A" />
+         Últimas citas
       </h3>
 
       <table style={styles.table}>

@@ -52,7 +52,6 @@ const AdminDashboardPage = () => {
   };
 
   const quickAccess = [
-    { title: "Usuarios", icon: IconUsers, path: "/admin/users" },
     { title: "Dentistas", icon: IconTooth, path: "/admin/dentists" },
     { title: "Pacientes", icon: IconPatient, path: "/admin/patients" },
     { title: "Citas", icon: IconCalendar, path: "/admin/appointments" },

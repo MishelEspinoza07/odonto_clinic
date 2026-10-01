@@ -26,3 +26,14 @@ body {
 a {
   text-decoration: none;
 }
+
+@keyframes chatbotTyping {
+  0%, 60%, 100% {
+    opacity: .35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}

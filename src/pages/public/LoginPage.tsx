@@ -85,18 +85,6 @@ const LoginPage = () => {
           {loading ? "Ingresando..." : "Ingresar"}
         </button>
 
-        <div style={styles.testBox}>
-          <p style={styles.testTitle}>Usuario Administrador</p>
-
-          <p>
-            <strong>Correo:</strong> admin@clinic.com
-          </p>
-
-          <p>
-            <strong>Contraseña:</strong> admin123
-          </p>
-        </div>
-
         <button
           onClick={() => navigate("/forgot-password")}
           style={styles.forgotBtn}

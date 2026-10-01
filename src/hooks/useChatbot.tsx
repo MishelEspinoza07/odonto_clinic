@@ -8,7 +8,7 @@ export const useChatbot = () => {
     {
       id: crypto.randomUUID(),
       sender: "bot",
-      text: "Hola 👋 Soy tu asistente dental IA. ¿Cómo puedo ayudarte?",
+      text: "Hola, Soy tu asistente dental IA. ¿Cómo puedo ayudarte?",
       createdAt: new Date().toISOString(),
     },
   ]);
@@ -45,12 +45,14 @@ export const useChatbot = () => {
 
       setMessages((prev) => [...prev, botMessage]);
 
-    } catch (error) {
+    } catch (error: any) {
 
       const errorMessage: ChatMessage = {
         id: crypto.randomUUID(),
         sender: "bot",
-        text: "Ocurrió un error con el asistente IA.",
+        text:
+          error?.response?.data?.reply ||
+          "Tuve un problema para responder. Intenta de nuevo en un momento.",
         createdAt: new Date().toISOString(),
       };
 

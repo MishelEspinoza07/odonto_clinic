@@ -6,7 +6,7 @@ export const login = async (email: string, password: string) => {
     password,
   });
 
-  return response.data;
+  return response;
 };
 
 export const registerPatient = async (

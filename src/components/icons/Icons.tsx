@@ -128,6 +128,13 @@ export const IconClock = ({ size = 18, color, style }: IconProps) => (
   </svg>
 );
 
+export const IconChat = ({ size = 18, color, style }: IconProps) => (
+  <svg viewBox="0 0 24 24" style={{ ...base(size), color, ...style }}>
+    <path d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1H9l-4.5 4V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z" />
+    <path d="M8 10h8M8 13h5" />
+  </svg>
+);
+
 export const IconHome = ({ size = 18, color, style }: IconProps) => (
   <svg viewBox="0 0 24 24" style={{ ...base(size), color, ...style }}>
     <path d="M4 11.5 12 4l8 7.5" />

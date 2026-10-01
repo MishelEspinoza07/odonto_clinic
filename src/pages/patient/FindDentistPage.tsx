@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -6,6 +5,17 @@ import { getDentists } from "../../services/dentist.service";
 import { getSchedulesByDentist } from "../../services/dentistSchedule.service";
 
 import type { Dentist } from "../../interfaces/dentist.interfaces";
+
+interface Slot {
+  start: string;
+  end: string;
+}
+
+interface Schedule {
+  id?: number;
+  date: string;
+  slots: Slot[];
+}
 
 const COLORS = {
   primary: "#7B1E3A",
@@ -18,6 +28,20 @@ const COLORS = {
   muted: "#6B6B6B",
 };
 
+const DATE_LABEL = new Intl.DateTimeFormat("es-ES", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+});
+
+const formatDate = (isoDate: string) => {
+  // Evita el corrimiento de un día por zona horaria al construir el Date
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const date = new Date(y, (m || 1) - 1, d || 1);
+  const label = DATE_LABEL.format(date);
+  return label.charAt(0).toUpperCase() + label.slice(1);
+};
+
 const FindDentistPage = () => {
   const navigate = useNavigate();
 
@@ -28,9 +52,7 @@ const FindDentistPage = () => {
   const [search, setSearch] = useState("");
   const [specialty, setSpecialty] = useState("");
 
-  const [schedules, setSchedules] = useState<
-    Record<number, any[]>
-  >({});
+  const [schedules, setSchedules] = useState<Record<number, Schedule[]>>({});
 
   useEffect(() => {
     loadDentists();
@@ -55,11 +77,17 @@ const FindDentistPage = () => {
 
   const loadSchedules = async (dentistId: number) => {
     try {
-      const data = await getSchedulesByDentist(dentistId);
+      const data: Schedule[] = await getSchedulesByDentist(dentistId);
+
+      // Solo fechas futuras (o de hoy), ordenadas de la más próxima a la más lejana
+      const today = new Date().toISOString().split("T")[0];
+      const upcoming = data
+        .filter((schedule) => schedule.date >= today)
+        .sort((a, b) => a.date.localeCompare(b.date));
 
       setSchedules((prev) => ({
         ...prev,
-        [dentistId]: data,
+        [dentistId]: upcoming,
       }));
     } catch (error) {
       console.error(error);
@@ -71,17 +99,13 @@ const FindDentistPage = () => {
 
     if (search) {
       result = result.filter((d) =>
-        d.user?.name
-          ?.toLowerCase()
-          .includes(search.toLowerCase())
+        d.user?.name?.toLowerCase().includes(search.toLowerCase())
       );
     }
 
     if (specialty) {
       result = result.filter((d) =>
-        d.specialty
-          ?.toLowerCase()
-          .includes(specialty.toLowerCase())
+        d.specialty?.toLowerCase().includes(specialty.toLowerCase())
       );
     }
 
@@ -103,9 +127,7 @@ const FindDentistPage = () => {
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>
-        Buscar odontólogo
-      </h1>
+      <h1 style={styles.title}>Buscar odontólogo</h1>
 
       <p style={styles.subtitle}>
         Encuentra especialistas disponibles en el sistema
@@ -128,91 +150,80 @@ const FindDentistPage = () => {
       </div>
 
       <div style={styles.grid}>
-        {filtered.map((dentist) => (
-          <div
-            key={dentist.id}
-            style={styles.card}
-          >
-            <h3 style={styles.name}>
-              {dentist.user?.name}
-            </h3>
+        {filtered.map((dentist) => {
+          const dentistSchedules = schedules[dentist.id];
 
-            <p style={styles.text}>
-              <strong>Especialidad:</strong>{" "}
-              {dentist.specialty || "No registrada"}
-            </p>
+          return (
+            <div key={dentist.id} style={styles.card}>
+              <h3 style={styles.name}>{dentist.user?.name}</h3>
 
-            <p style={styles.text}>
-              <strong>Licencia:</strong>{" "}
-              {dentist.licenseNumber || "No registrada"}
-            </p>
-
-            <p style={styles.text}>
-              <strong>Experiencia:</strong>{" "}
-              {dentist.yearOfExperience || 0} años
-            </p>
-
-            <p style={styles.text}>
-              <strong>Ubicación:</strong>{" "}
-              {dentist.location || "No registrada"}
-            </p>
-
-            <p style={styles.text}>
-              <strong>Teléfono:</strong>{" "}
-              {dentist.phone || "No registrado"}
-            </p>
-
-            <p style={styles.text}>
-              <strong>Descripción:</strong>{" "}
-              {dentist.description || "Sin descripción"}
-            </p>
-
-            <hr style={styles.separator} />
-
-            <h4 style={styles.sectionTitle}>
-              Horarios disponibles
-            </h4>
-
-            {schedules[dentist.id]?.length === 0 ? (
-              <p style={styles.textMuted}>
-                No tiene horarios registrados
+              <p style={styles.text}>
+                <strong>Especialidad:</strong>{" "}
+                {dentist.specialty || "No registrada"}
               </p>
-            ) : (
-              schedules[dentist.id]?.map((schedule) => (
-                <div
-                  key={schedule.id}
-                  style={styles.scheduleBlock}
-                >
-                  <strong style={styles.day}>
-                    {schedule.day}
-                  </strong>
 
-                  {schedule.slots.map(
-                    (slot: any, index: number) => (
-                      <div
-                        key={index}
-                        style={styles.slot}
-                      >
+              <p style={styles.text}>
+                <strong>Licencia:</strong>{" "}
+                {dentist.licenseNumber || "No registrada"}
+              </p>
+
+              <p style={styles.text}>
+                <strong>Experiencia:</strong>{" "}
+                {dentist.yearOfExperience || 0} años
+              </p>
+
+              <p style={styles.text}>
+                <strong>Ubicación:</strong>{" "}
+                {dentist.location || "No registrada"}
+              </p>
+
+              <p style={styles.text}>
+                <strong>Teléfono:</strong>{" "}
+                {dentist.phone || "No registrado"}
+              </p>
+
+              <p style={styles.text}>
+                <strong>Descripción:</strong>{" "}
+                {dentist.description || "Sin descripción"}
+              </p>
+
+              <hr style={styles.separator} />
+
+              <h4 style={styles.sectionTitle}>Fechas disponibles</h4>
+
+              {!dentistSchedules ? (
+                <p style={styles.textMuted}>Cargando horarios...</p>
+              ) : dentistSchedules.length === 0 ? (
+                <p style={styles.textMuted}>
+                  No tiene fechas disponibles por el momento
+                </p>
+              ) : (
+                dentistSchedules.map((schedule) => (
+                  <div key={schedule.id ?? schedule.date} style={styles.scheduleBlock}>
+                    <strong style={styles.day}>
+                      {formatDate(schedule.date)}
+                    </strong>
+
+                    {schedule.slots.map((slot, index) => (
+                      <div key={index} style={styles.slot}>
                         {slot.start} - {slot.end}
                       </div>
-                    )
-                  )}
-                </div>
-              ))
-            )}
+                    ))}
+                  </div>
+                ))
+              )}
 
-            <button
-              style={styles.button}
-              onClick={() =>
-                navigate(
-                  `/patient/book-appointment/${dentist.id}`
-                )
-              }
-            >
-              Reservar cita
-            </button>
-          </div>
-        ))}
+              <button
+                style={styles.button}
+                onClick={() =>
+                  navigate(`/patient/book-appointment/${dentist.id}`)
+                }
+              >
+                Reservar cita
+              </button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -253,8 +264,7 @@ const styles: Record<string, React.CSSProperties> = {
 
   grid: {
     display: "grid",
-    gridTemplateColumns:
-      "repeat(auto-fill,minmax(320px,1fr))",
+    gridTemplateColumns: "repeat(auto-fill,minmax(320px,1fr))",
     gap: "16px",
   },
 

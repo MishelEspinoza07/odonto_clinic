@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import SidebarPatient from "../navigation/SidebarPatient";
+import FloatingChatButton from "../chatbot/FloatingChatButton";
 
 const PatientLayout = () => {
   return (
@@ -9,6 +10,8 @@ const PatientLayout = () => {
       <main style={styles.content}>
         <Outlet />
       </main>
+
+      <FloatingChatButton/>
     </div>
   );
 };

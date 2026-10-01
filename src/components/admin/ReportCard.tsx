@@ -5,6 +5,27 @@ interface Props {
   onDownload: () => void;
 }
 
+const SUMMARY_LABELS: Record<string, string> = {
+  totalRecaudado: "Recaudado", 
+  totalPendiente: "Pendiente", 
+  totalAprobados: "Aprobados",
+  totalPendientes: "Pendientes", 
+  bajoStock: "Bajo stock", 
+  PENDING: "Pendientes", 
+  CONFIRMED: "Confirmadas", 
+  COMPLETE: "Completadas",
+  CANCELLED: "Canceladas",
+};
+
+const MONEY_KEYS = ["totalRecaudado", "totalPendiente"];
+
+const formatSummaryLabel = (key: string) => SUMMARY_LABELS[key] || key;
+
+const formatSummaryValue = (key: string, value: unknown) => 
+  MONEY_KEYS.includes(key)
+  ? `$${Number( value).toFixed(2)}`
+  : String(value);
+
 const ReportCard = ({ report, onDownload }: Props) => {
   return (
     <div style={styles.card}>
@@ -23,6 +44,17 @@ const ReportCard = ({ report, onDownload }: Props) => {
         <p style={styles.text}>
           Generado por: {report.generatedBy}
         </p>
+
+        {report.data.summary && (
+          <div style={styles.summaryRow}>
+            {Object.entries(report.data.summary).map(([key, value]) => (
+              <span key={key} style={styles.summaryChip}>
+                {formatSummaryLabel(key)}:{" "}
+                <strong>{formatSummaryValue(key, value)}</strong>
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       <button style={styles.button} onClick={onDownload}>
@@ -65,6 +97,21 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "13.5px",
     color: "var(--text)",
     opacity: 0.85,
+  },
+
+  summaryRow: {
+    display: "flex",
+    flexWrap: "wrap", 
+    gap: "8px", 
+    marginTop: "4px"
+  }, 
+
+  summaryChip: {
+    background: "var(--secondary, #F1E3E7)",
+    color: "var (--primary)", 
+    fontSize: "12.5 px",
+    padding: "4px 10px",
+    borderRadius: "999px",
   },
 
   button: {

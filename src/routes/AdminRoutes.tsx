@@ -62,10 +62,11 @@ const AdminRoutes = () => {
           element={<InventoryPage />}
         />
         {/* REPORTS */}
-        <Route
-          path="reports"
-          element={<ReportsPage />}
-        />
+        <Route 
+          path="report"
+          element={<ReportsPage/>}
+          />
+        
 
       </Route>
 

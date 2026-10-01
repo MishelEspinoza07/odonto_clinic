@@ -14,6 +14,8 @@ export interface Appointment {
 
   reason?:string;
 
+  amount?:number;
+
   status:AppointmentStatus;
 
   patient?:{

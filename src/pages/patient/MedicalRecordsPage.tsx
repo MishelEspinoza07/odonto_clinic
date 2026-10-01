@@ -163,7 +163,7 @@ const MedicalRecordsPage = () => {
       JSON.stringify(updatedHistory)
     );
 
-    alert("✅ Historial guardado correctamente.");
+    alert(" Historial guardado correctamente.");
   };
 
   return (
@@ -184,7 +184,7 @@ const MedicalRecordsPage = () => {
       <div style={styles.uploadCard}>
 
         <div style={styles.uploadIcon}>
-          🦷
+          
         </div>
 
         <h2 style={styles.uploadTitle}>

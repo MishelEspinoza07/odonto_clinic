@@ -24,7 +24,7 @@ const SidebarPatient = () => {
 
   const profileMenu = [
     { label: "Perfil", icon: IconProfile, path: "/patient/profile" },
-    { label: "Editar perfil", icon: IconEdit, path: "/patient/profile/edit" },
+  // { label: "Editar perfil", icon: IconEdit, path: "/patient/profile/edit" },
   ];
 
   const renderItem = (item: (typeof mainMenu)[number]) => {

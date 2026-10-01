@@ -28,7 +28,6 @@ import AppointmentDetailsPage from "../pages/patient/AppointmentDetailsPage";
 import PaymentPage from "../pages/patient/PaymentPage";
 import PaymentSuccessPage from "../pages/patient/PaymentSuccessPage";
 import MedicalRecordsPage from "../pages/patient/MedicalRecordsPage";
-import PatientPrescriptionsPage from "../pages/patient/PatientPrescriptionsPage";
 import MedicalRecordDetailsPage from "../pages/patient/MedicalRecordDetailsPage";
 
 // 🦷 Dentist pages
@@ -36,12 +35,10 @@ import DentistDashboardPage from "../pages/dentist/DentistDashboardPage";
 import DentistAppointmentsPage from "../pages/dentist/DentistAppointmentsPage";
 import DentistCalendarPage from "../pages/dentist/DentistCalendarPage";
 import MaterialsManagementPage from "../pages/dentist/MaterialsManagementPage";
-import DentistSchedulePage from "../pages/dentist/DentistSchedulePage";
 import ManageSchedulePage from "../pages/dentist/ManageSchedulePage";
 import DentistPrescriptionsPage from "../pages/dentist/DentistPrescriptionsPage";
 
 // 🛠️ Admin page
-import AdminRoutes from "./AdminRoutes";
 import AdminDashboardPage from "../pages/admin/AdminDashboardPage";
 import ManageUsersPage from "../pages/admin/ManageUsersPage";
 import ManageDentistsPage from "../pages/admin/ManageDentistPage";
@@ -49,11 +46,12 @@ import ManageAppointmentsPage from "../pages/admin/ManageAppointmentsPage";
 import ManagePaymentsPage from "../pages/admin/ManagePaymentsPage";
 import ManagePatientsPage from "../pages/admin/ManagePatientsPage";
 import InventoryPage from "../pages/admin/InventoryPage";
-import ReportsPage from "../pages/admin/ReportPage";
 import ForgotPasswordPage from "../pages/public/ForgotPasswordPage";
 import AboutPage from "../pages/public/AboutPage";
 import ProfilePage from "../pages/profile/ProfilePage";
 import EditProfilePage from "../pages/profile/EditProfilePage";
+import PatientPrescriptionsPage from "../pages/patient/PatientPrescriptionsPage";
+import ReportsPage from "../pages/admin/ReportPage";
 
 
 //Chatbot
@@ -139,7 +137,7 @@ function AppRoutes() {
           <Route path="patients" element={<ManagePatientsPage />} />
           <Route path="payments" element={<ManagePaymentsPage />} />
           <Route path="inventory" element={<InventoryPage />} />
-          <Route path="reports" element={<ReportsPage />} />
+          <Route path="reports" element= {<ReportsPage/>}/>
           <Route path="/admin/appointments" element={<ManageAppointmentsPage />}
 />
 

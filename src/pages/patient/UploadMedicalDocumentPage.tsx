@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { uploadMedicalDocument } from "../../services/medicalRecord.service"; // ✅ FIX
+import { uploadMedicalDocument } from "../../services/patient.services"; // ✅ FIX
 
 const UploadMedicalDocumentPage = () => {
   const [file, setFile] = useState<File | null>(null);

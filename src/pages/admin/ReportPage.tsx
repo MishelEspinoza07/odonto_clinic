@@ -1,100 +1,88 @@
-import { useEffect, useState } from "react";
+import { useContext, useState } from "react";
 
-import type { Report } from "../../interfaces/report.interfaces";
+import type { Report, ReportType } from "../../interfaces/report.interfaces";
 
 import {
-  getReports,
-  generateReport,
+  generateReport, downloadReportAsCsv
 } from "../../services/report.service";
+
+import { AuthContext } from "../../context/AuthContext";
 
 import ReportCard from "../../components/admin/ReportCard";
 
+const REPORT_OPTIONS: { type: ReportType; label: string }[] = [
+  { type: "dentists", label: "Reporte de Odontólogos" },
+  { type: "patients" as ReportType, label: "Reporte de Pacientes" },
+  { type: "appointments" as ReportType, label: "Reporte de Citas" },
+  { type: "payments" as ReportType, label: "Reporte de Pagos" },
+  { type: "inventory" as ReportType, label: "Reporte de Inventario" },
+];
+
 const ReportsPage = () => {
+  const {user} = useContext(AuthContext);
   const [reports, setReports] = useState<Report[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loadingType, setLoadingType] = useState <ReportType | null>(null);
 
-  useEffect(() => {
-    loadReports();
-  }, []);
-
-  const loadReports = async () => {
-    const data = await getReports();
-    setReports(data);
-  };
-
-  const handleGenerate = async (type: Report["type"]) => {
+  const handleGenerate = async (type: ReportType) => {
     try {
-      setLoading(true);
+      setLoadingType(type);
 
-      await generateReport(type);
-      await loadReports();
+      const report = await generateReport(
+        type,
+        user?.name || "Administrador"
+      );
 
-      alert("Reporte generado correctamente");
+      setReports((prev) => [report, ...prev]);
     } catch (error) {
       console.error(error);
       alert("Error al generar el reporte");
     } finally {
-      setLoading(false);
+      setLoadingType(null);
     }
   };
 
   const handleDownload = (report: Report) => {
-    alert(`Descargando: ${report.title}`);
+    downloadReportAsCsv(report);
   };
 
   return (
     <div style={styles.container}>
-      
       {/* HEADER */}
       <div style={styles.header}>
         <div>
           <h1 style={styles.title}>Reportes</h1>
           <p style={styles.subtitle}>
-            Generación y descarga de reportes administrativos
+            Generación y descarga de reportes administrativos, con datos
+            reales del sistema.
           </p>
         </div>
       </div>
 
       {/* ACTIONS */}
       <div style={styles.actions}>
-        <button
-          style={styles.actionBtn}
-          onClick={() => handleGenerate("appointments")}
-        >
-          Reporte de Citas
-        </button>
-
-        <button
-          style={styles.actionBtn}
-          onClick={() => handleGenerate("payments")}
-        >
-          Reporte de Pagos
-        </button>
-
-        <button
-          style={styles.actionBtn}
-          onClick={() => handleGenerate("patients")}
-        >
-          Reporte de Pacientes
-        </button>
-
-        <button
-          style={styles.actionBtn}
-          onClick={() => handleGenerate("inventory")}
-        >
-          Reporte de Inventario
-        </button>
+        {REPORT_OPTIONS.map((option) => (
+          <button
+            key={option.type}
+            style={styles.actionBtn}
+            onClick={() => handleGenerate(option.type)}
+            disabled={loadingType !== null}
+          >
+            {loadingType === option.type
+              ? "Generando..."
+              : option.label}
+          </button>
+        ))}
       </div>
-
-      {/* LOADING */}
-      {loading && (
-        <div style={styles.loading}>
-          Generando reporte...
-        </div>
-      )}
 
       {/* LIST */}
       <div style={styles.list}>
+        {reports.length === 0 && loadingType === null && (
+          <div style={styles.empty}>
+            Todavía no generaste ningún reporte. Elige una opción arriba
+            para traer los datos reales del sistema.
+          </div>
+        )}
+
         {reports.map((report) => (
           <ReportCard
             key={report.id}
@@ -157,16 +145,19 @@ const styles: Record<string, React.CSSProperties> = {
     gap: "14px",
   },
 
-  loading: {
+  
+  empty: {
     textAlign: "center",
-    padding: "12px",
+    padding: "30px",
     color: "var(--text-muted)",
+    background: "var(--white)",
+    border: "1px dashed var(--secondary, #E6D6DA)",
+    borderRadius: "14px",
   },
 
   button: {
     background: "var(--primary)",
     color: "var(--white)",  
 },  
- }
-
+ };
 export default ReportsPage;

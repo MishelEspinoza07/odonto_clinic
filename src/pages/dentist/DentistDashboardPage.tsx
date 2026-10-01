@@ -23,7 +23,7 @@ const DentistDashboardPage = () => {
     { title: "Citas", path: "/dentist/appointments", icon: IconCalendar },
     { title: "Calendario", path: "/dentist/calendar", icon: IconCalendar },
     { title: "Perfil", path: "/dentist/profile", icon: IconProfile },
-    { title: "Editar Perfil", path: "/dentist/profile/edit", icon: IconEdit },
+   //  { title: "Editar Perfil", path: "/dentist/profile/edit", icon: IconEdit },
     { title: "Materiales", path: "/dentist/materials", icon: IconPackage },
     { title: "Horario", path: "/dentist/schedule", icon: IconClock },
     { title: "Historial Médico", path: "/dentist/medical-records", icon: IconDocument },

@@ -120,6 +120,7 @@ const PatientMedicalRecordPage = () => {
         {records.map((r) => (
           <div key={r.id} style={styles.record}>
             <strong>{r.patientName}</strong>
+            <p><b>Nombre:</b>{r.patientName}</p>
             <p><b>Fecha:</b> {r.date}</p>
             <p><b>Descripción:</b> {r.description}</p>
             <p><b>Diagnóstico:</b> {r.diagnosis}</p>

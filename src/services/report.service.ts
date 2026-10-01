@@ -1,82 +1,88 @@
-import type { Report } from "../interfaces/report.interfaces";
+import API from "../api";
+import type {
+  Report,
+  ReportData,
+  ReportType,
+} from "../interfaces/report.interfaces";
 
 /*
 |--------------------------------------------------------------------------
-| MOCK REPORTS
-|--------------------------------------------------------------------------
-*/
-
-let reports: Report[] = [
-  {
-    id: 1,
-    title: "Reporte de Citas",
-    type: "appointments",
-    generatedAt: "2026-05-20",
-    generatedBy: "Administrador",
-    totalRecords: 45,
-  },
-
-  {
-    id: 2,
-    title: "Reporte de Pagos",
-    type: "payments",
-    generatedAt: "2026-05-18",
-    generatedBy: "Administrador",
-    totalRecords: 20,
-  },
-
-  {
-    id: 3,
-    title: "Reporte de Pacientes",
-    type: "patients",
-    generatedAt: "2026-05-15",
-    generatedBy: "Administrador",
-    totalRecords: 80,
-  },
-];
-
-/*
-|--------------------------------------------------------------------------
-| GET REPORTS
-|--------------------------------------------------------------------------
-*/
-
-export const getReports = async (): Promise<Report[]> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(reports);
-    }, 500);
-  });
-};
-
-/*
-|--------------------------------------------------------------------------
-| GENERATE REPORT
+| GENERAR REPORTE
+| Trae datos reales del backend
 |--------------------------------------------------------------------------
 */
 
 export const generateReport = async (
-  type: Report["type"]
+  type: ReportType,
+  generatedBy: string
 ): Promise<Report> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      const newReport: Report = {
-        id: Date.now(),
+  const res = await API.get(`/reports/${type}`);
+  const data: ReportData = res.data;
 
-        title: `Reporte de ${type}`,
+  return {
+    id: Date.now(),
+    title: data.title,
+    type,
+    generatedAt: new Date().toISOString(),
+    generatedBy,
+    totalRecords: data.rows.length,
+    data,
+  };
+};
 
-        type,
+/*
+|--------------------------------------------------------------------------
+| DESCARGAR REPORTE COMO CSV
+|--------------------------------------------------------------------------
+*/
 
-        generatedAt: new Date().toISOString(),
+const escapeCsvValue = (value: any): string => {
+  if (value === null || value === undefined) return "";
 
-        generatedBy: "Administrador",
+  const stringValue = String(value);
 
-        totalRecords: Math.floor(Math.random() * 100),
-      };
+  if (
+    stringValue.includes(",") ||
+    stringValue.includes('"') ||
+    stringValue.includes("\n")
+  ) {
+    return `"${stringValue.replace(/"/g, '""')}"`;
+  }
 
-      reports.unshift(newReport);
+  return stringValue;
+};
 
-      resolve(newReport);
-    }, 800);
+export const downloadReportAsCsv = (report: Report) => {
+  const { columns, rows } = report.data;
+
+  const header = columns.join(",");
+
+  const body = rows
+    .map((row) =>
+      columns.map((col) => escapeCsvValue(row[col])).join(",")
+    )
+    .join("\n");
+
+  const csvContent = `${header}\n${body}`;
+
+  // BOM para que Excel reconozca acentos correctamente
+  const blob = new Blob(["\uFEFF" + csvContent], {
+    type: "text/csv;charset=utf-8;",
   });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  const fileName = `${report.title
+    .toLowerCase()
+    .replace(/\s+/g, "-")}-${new Date()
+    .toISOString()
+    .slice(0, 10)}.csv`;
+
+  link.href = url;
+  link.setAttribute("download", fileName);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 };

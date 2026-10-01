@@ -27,7 +27,7 @@ const PatientDashboardPage = () => {
     { title: "Pagos", icon: IconCard, path: "/patient/payment/1" },
     { title: "Mis recetas", icon: IconPrescription, path: "/patient/prescriptions" },
     { title: "Mi perfil", icon: IconProfile, path: "/patient/profile" },
-    { title: "Editar perfil", icon: IconEdit, path: "/patient/profile/edit" },
+    // { title: "Editar perfil", icon: IconEdit, path: "/patient/profile/edit" },
   ];
 
   return (

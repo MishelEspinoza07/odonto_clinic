@@ -20,14 +20,16 @@ export const AuthProvider = ({
   children: ReactNode;
 }) => {
 
-  const [user, setUser] = useState<User | null>(() => {
-    const savedUser =
-      localStorage.getItem("currentUser");
-
-    return savedUser
-      ? JSON.parse(savedUser)
-      : null;
-  });
+  const [user, setUser] = useState(() => {
+  try {
+    const stored = localStorage.getItem('user');
+    if (!stored || stored === 'undefined') return null;
+    return JSON.parse(stored);
+  } catch (e) {
+    console.error('Error parseando user de localStorage', e);
+    return null;
+  }
+});
 
   const logout = () => {
     localStorage.removeItem("currentUser");

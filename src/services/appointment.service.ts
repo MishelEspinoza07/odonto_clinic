@@ -58,3 +58,11 @@ export const deleteAppointment = async (id: number) => {
   const res = await API.delete(`/appointments/${id}`);
   return res.data.data;
 };
+
+export const setAppointmentAmount = async (
+  id: number,
+  amount: number
+) => {
+  const res = await API.put(`/appointments/${id}/amount`, { amount });
+  return res.data.data;
+};

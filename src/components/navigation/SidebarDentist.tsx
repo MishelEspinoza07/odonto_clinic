@@ -20,7 +20,7 @@ const SidebarDentist = () => {
     { label: "Citas", icon: IconCalendar, path: "/dentist/appointments" },
     { label: "Calendario", icon: IconCalendar, path: "/dentist/calendar" },
     { label: "Perfil", icon: IconProfile, path: "/dentist/profile" },
-    { label: "Editar Perfil", icon: IconEdit, path: "/dentist/profile/edit" },
+    // { label: "Editar Perfil", icon: IconEdit, path: "/dentist/profile/edit" },
     { label: "Materiales", icon: IconPackage, path: "/dentist/materials" },
     { label: "Horario", icon: IconClock, path: "/dentist/schedule" },
     { label: "Historial Médico", icon: IconDocument, path: "/dentist/medical-records" },
